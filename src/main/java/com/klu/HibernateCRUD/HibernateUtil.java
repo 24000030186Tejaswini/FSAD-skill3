@@ -10,11 +10,11 @@ public class HibernateUtil {
     static {
         try {
             Configuration cfg = new Configuration();
-            cfg.configure(); // automatically looks for hibernate.cfg.xml in classpath
+            cfg.configure();                 // reads hibernate.cfg.xml from classpath
             sessionFactory = cfg.buildSessionFactory();
         } catch (Throwable e) {
             e.printStackTrace();
-            throw new ExceptionInInitializerError(e);
+            throw new ExceptionInInitializerError(e);   // ✅ correct spelling
         }
     }
 
@@ -22,5 +22,6 @@ public class HibernateUtil {
         return sessionFactory;
     }
 }
+
 
 
